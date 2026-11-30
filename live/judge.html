@@ -130,8 +130,7 @@ function connect(){
   if(typeof mqtt==='undefined'){net('off');$('#waitTxt').textContent='مكتبة الاتصال ما تحمّلت. تأكد من الإنترنت وحدّث الصفحة.';return}
   if(cli){try{cli.end(true)}catch(e){}}
   T=L.T(room);
-  const will=me?{will:{topic:T.hello(me.j),payload:JSON.stringify({on:0,name:me.name||''}),qos:1,retain:true}}:{};
-  cli=L.connect(bi,will);net('wait');
+  cli=L.connect(bi);net('wait');
   cli.on('connect',()=>{net('on');cli.subscribe([T.state,T.hellos],{qos:1});hello()});
   cli.on('reconnect',()=>net('wait'));cli.on('offline',()=>net('off'));cli.on('error',()=>net('off'));
   cli.on('message',(t,p)=>{const m=L.parse(p);if(t===T.state){state=m;update();return}if(t.indexOf('/hello/')>0){pres[+t.split('/').pop()]=m;clash()}});
@@ -185,11 +184,12 @@ function send(){
     st.className='status ok';if(state&&state.round===round&&state.phase==='voting')renderVote();
   });
 }
-function changeJudge(){if(me&&cli&&cli.connected)cli.publish(T.hello(me.j),JSON.stringify({on:0,name:me.name||''}),{qos:1,retain:true});me=null;L.store.set('mr-judge-'+room,null);pickN=null;renderPick();show('Pick');connect()}
+function changeJudge(){if(me&&cli&&cli.connected)cli.publish(T.hello(me.j),JSON.stringify({on:0,name:me.name||''}),{qos:1,retain:true});me=null;L.store.set('mr-judge-'+room,null);pickN=null;renderPick();show('Pick')}
+setInterval(hello,15000);
 
 $('#bJoin').addEventListener('click',()=>{const r=$('#iRoom').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(r.length<4)return;room=r;try{const u=new URL(location.href);u.searchParams.set('r',room);u.searchParams.set('b',bi);history.replaceState(null,'',u)}catch(e){}load();connect();update()});
 $('#nums').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pickN=+b.dataset.n;renderPick();$('#bPick').disabled=false});
-$('#bPick').addEventListener('click',()=>{if(!pickN)return;me={j:pickN,name:$('#iName').value.trim().slice(0,20)};L.store.set('mr-judge-'+room,me);connect();update()});
+$('#bPick').addEventListener('click',()=>{if(!pickN)return;me={j:pickN,name:$('#iName').value.trim().slice(0,20)};L.store.set('mr-judge-'+room,me);if(cli)hello();else connect();update()});
 $('#grid').addEventListener('click',e=>{const b=e.target.closest('.ball');if(!b)return;sel=+b.dataset.v;$('#vStat').className='status';renderVote()});
 $('#bSend').addEventListener('click',send);
 $('#bChange1').addEventListener('click',changeJudge);

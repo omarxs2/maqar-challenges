@@ -381,7 +381,7 @@ function connectMQ(){
     const m=L.parse(p);
     if(WATCH){if(t===T.state&&m)render(m);return}
     const j=+t.split('/').pop();
-    if(t.indexOf('/hello/')>0){presence[j]=m&&m.on?{on:1,n:m.name||''}:{on:0,n:(m&&m.name)||''};pubSoon();return}
+    if(t.indexOf('/hello/')>0){const was=presence[j]&&presence[j].on;presence[j]=m&&m.on?{on:1,n:m.name||'',seen:Date.now()}:{on:0,n:(m&&m.name)||''};if(!was||!presence[j].on)pubSoon();return}
     if(t.indexOf('/vote/')>0&&m)onVote(j,m);
   });
 }
@@ -623,6 +623,7 @@ if(WATCH){
   });
   drawJoin();
   pub();
+  setInterval(()=>{let ch=false;for(const j in presence){const p=presence[j];if(p.on&&Date.now()-(p.seen||0)>45000){p.on=0;ch=true}}if(ch)pub()},10000);
 }
 connectMQ();
 }

@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1a3a">
+<title>لجنة التحكيم · مقر الريادة</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--line:#26467e;--sky:#4ab6ea;--gold:#ffc928;--ink:#eef5fc;--muted:#a6b8d0;--green:#3fd68a;--red:#ff5b4f}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;min-height:100%}
+body{background:radial-gradient(120% 70% at 50% 0%,#17407f 0%,#0b1a3a 55%,#060d1c 100%) fixed;color:var(--ink);font:16px/1.55 'IBM Plex Sans Arabic','Geeza Pro',Tahoma,sans-serif;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit}
+.wrap{max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 14px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 24px) max(16px,env(safe-area-inset-left,0px))}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.top b{font:800 18px/1.2 Alexandria,sans-serif}
+.top small{display:block;color:var(--muted);font-size:13px}
+.me{margin-inline-start:auto;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);background:rgba(255,255,255,.07);border-radius:999px;padding:4px 12px}
+.dot{width:10px;height:10px;border-radius:50%;background:#5a6a85}
+.dot.on{background:var(--green);box-shadow:0 0 8px var(--green)}.dot.wait{background:var(--gold)}.dot.off{background:var(--red)}
+h1{font:900 clamp(30px,8vw,40px)/1.15 Alexandria,sans-serif;margin:6px 0 6px}
+.sub{color:var(--muted);margin:0 0 18px}
+.card{background:rgba(12,28,62,.82);border:1px solid var(--line);border-radius:22px;padding:18px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;font-weight:600}
+.field input{background:#081530;color:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;font-size:17px}
+.field input:focus{outline:2px solid var(--sky);outline-offset:1px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.nums button{min-height:78px;border-radius:18px;border:2px solid var(--line);background:#0f2552;color:var(--ink);font:900 30px/1 Alexandria,sans-serif;cursor:pointer}
+.nums button small{display:block;font:600 13px/1.4 'IBM Plex Sans Arabic',sans-serif;color:var(--muted);margin-top:4px}
+.nums button.sel{background:var(--gold);border-color:var(--gold);color:#13213b}
+.nums button.sel small{color:#3c3410}
+.big{width:100%;min-height:58px;border-radius:16px;border:0;background:var(--gold);color:#13213b;font:800 19px/1.2 Alexandria,sans-serif;cursor:pointer}
+.big:disabled{opacity:.45}
+.link{background:none;border:0;color:var(--sky);text-decoration:underline;cursor:pointer;padding:6px 0;font-size:15px}
+.who{text-align:center;margin-bottom:14px}
+.chip{display:inline-block;background:rgba(74,182,234,.18);color:var(--sky);font-weight:700;border-radius:999px;padding:3px 14px;font-size:15px}
+.who h2{font:900 clamp(30px,9vw,44px)/1.15 Alexandria,sans-serif;margin:8px 0 0;overflow-wrap:anywhere}
+details{background:rgba(255,255,255,.05);border-radius:14px;padding:10px 14px;margin-bottom:16px}
+summary{cursor:pointer;font-weight:700;color:var(--gold)}
+details ul{margin:8px 0 2px;padding-inline-start:1.2em;color:#dbe6f3}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.ball{--s:100%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;border:0;padding:0;cursor:pointer;background:radial-gradient(circle at 34% 27%,rgba(255,255,255,.92) 0 5%,rgba(255,255,255,.25) 14%,rgba(255,255,255,0) 30%),radial-gradient(circle at 50% 56%,var(--c) 0 56%,color-mix(in srgb,var(--c) 52%,#000) 100%);box-shadow:0 8px 12px -6px rgba(0,0,0,.6);transition:transform .15s}
+.ball b{width:52%;height:52%;border-radius:50%;background:#fbfaf4;color:#121212;display:grid;place-items:center;font:900 clamp(16px,5vw,24px)/1 Alexandria,sans-serif}
+.ball.st{background:radial-gradient(circle at 34% 27%,rgba(255,255,255,.92) 0 5%,rgba(255,255,255,0) 30%),radial-gradient(circle at 50% 56%,transparent 52%,rgba(0,0,0,.38) 100%),linear-gradient(#f3efe4 0 23%,var(--c) 23% 77%,#f3efe4 77%)}
+.grid .ball:active{transform:scale(.92)}
+.grid .ball.sel{outline:4px solid var(--gold);outline-offset:3px;transform:scale(1.08)}
+.status{text-align:center;margin-top:12px;font-weight:600;min-height:1.6em}
+.status.ok{color:var(--green)}.status.err{color:var(--red)}
+.waitball{width:110px;height:110px;margin:10px auto 18px;border-radius:50%;background:radial-gradient(circle at 34% 27%,#fff 0 7%,rgba(255,255,255,0) 30%),radial-gradient(circle at 50% 56%,#f7f6ef 0 56%,#b9b6aa 100%);display:grid;place-items:center;font:900 44px/1 Alexandria,sans-serif;color:#1b2b48;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.center{text-align:center}
+.rev{display:flex;justify-content:center;gap:12px;margin:14px 0}
+.rev .ball{width:72px;cursor:default}
+.rev .ball.mine{outline:3px solid var(--gold);outline-offset:3px}
+.total{font:900 46px/1.3 Alexandria,sans-serif;color:var(--gold);margin:4px 0 14px}
+.warn{background:rgba(255,91,79,.15);border:1px solid rgba(255,91,79,.5);color:#ffd6d3;border-radius:14px;padding:10px 14px;margin-bottom:14px;font-size:15px}
+@media(prefers-reduced-motion:reduce){.waitball{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div><b>لجنة التحكيم</b><small>بطولة السنوكر · مقر الريادة</small></div>
+    <span class="me"><span class="dot" id="dot"></span><span id="meTxt">غير متصل</span></span>
+  </div>
+
+  <section id="vJoin" hidden>
+    <h1>أهلاً بالحكم</h1>
+    <p class="sub">اكتب رمز الغرفة اللي ظاهر على الشاشة الكبيرة.</p>
+    <div class="card">
+      <label class="field">رمز الغرفة<input id="iRoom" autocomplete="off" autocapitalize="characters" maxlength="8" dir="ltr" placeholder="مثلاً K7QXA"></label>
+      <button class="big" id="bJoin">دخول</button>
+    </div>
+  </section>
+
+  <section id="vPick" hidden>
+    <h1>إنت أي حكم؟</h1>
+    <p class="sub">كل حكم بيختار رقم مختلف.</p>
+    <div class="card">
+      <div class="nums" id="nums"></div>
+      <label class="field">اسمك (اختياري)<input id="iName" maxlength="20" autocomplete="name"></label>
+      <button class="big" id="bPick" disabled>يلا</button>
+    </div>
+  </section>
+
+  <section id="vWait" hidden class="center">
+    <div class="waitball">?</div>
+    <h1>جاهز</h1>
+    <p class="sub" id="waitTxt">استنى المنظّم يبلّش الجولة. أول ما تبلّش، رح تطلع الأرقام هون.</p>
+    <button class="link" id="bChange1">غيّر رقم الحكم</button>
+  </section>
+
+  <section id="vVote" hidden>
+    <div id="clash" class="warn" hidden>في جهاز ثاني ماسك نفس رقم الحكم. تأكد إنك اخترت الرقم الصح.</div>
+    <div class="who"><span class="chip" id="vCh"></span><h2 id="vName"></h2></div>
+    <details id="rub" open><summary>جدول العلامات لهاد التحدّي</summary><ul id="rubL"></ul></details>
+    <div class="grid" id="grid"></div>
+    <button class="big" id="bSend" disabled>اختار علامة</button>
+    <div class="status" id="vStat"></div>
+  </section>
+
+  <section id="vDone" hidden class="center">
+    <p class="sub" id="dName"></p>
+    <h1>انكشفت العلامات</h1>
+    <div class="rev" id="rev"></div>
+    <div class="total" id="dSum"></div>
+    <p class="sub">استنى المتسابق الجاي.</p>
+  </section>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
+<script src="core.js"></script>
+<script>
+{
+const L=window.LIVE,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let room=(L.qs.get('r')||'').toUpperCase().trim(),bi=+(L.qs.get('b')||0);
+let cli=null,T=null,state=null,me=null,sel=null,seenRound=null,pres={},cid='j'+Math.random().toString(36).slice(2,9),pickN=null;
+const sentKey=()=>'mr-sent-'+room;
+let sent={};
+const load=()=>{me=L.store.get('mr-judge-'+room,null);sent=L.store.get(sentKey(),{})};
+const show=v=>['Join','Pick','Wait','Vote','Done'].forEach(x=>{$('#v'+x).hidden=x!==v});
+const net=s=>{$('#dot').className='dot '+s;meTxt()};
+function meTxt(){const on=$('#dot').classList.contains('on');$('#meTxt').textContent=(me?'الحكم '+me.j+(me.name?' · '+me.name:''):'')+(on?'':' · بيتصل…')}
+function connect(){
+  if(typeof mqtt==='undefined'){net('off');$('#waitTxt').textContent='مكتبة الاتصال ما تحمّلت. تأكد من الإنترنت وحدّث الصفحة.';return}
+  if(cli){try{cli.end(true)}catch(e){}}
+  T=L.T(room);
+  const will=me?{will:{topic:T.hello(me.j),payload:JSON.stringify({on:0,name:me.name||''}),qos:1,retain:true}}:{};
+  cli=L.connect(bi,will);net('wait');
+  cli.on('connect',()=>{net('on');cli.subscribe([T.state,T.hellos],{qos:1});hello()});
+  cli.on('reconnect',()=>net('wait'));cli.on('offline',()=>net('off'));cli.on('error',()=>net('off'));
+  cli.on('message',(t,p)=>{const m=L.parse(p);if(t===T.state){state=m;update();return}if(t.indexOf('/hello/')>0){pres[+t.split('/').pop()]=m;clash()}});
+}
+function hello(){if(me&&cli&&cli.connected)cli.publish(T.hello(me.j),JSON.stringify({on:1,name:me.name||'',cid}),{qos:1,retain:true})}
+function clash(){const p=me&&pres[me.j];$('#clash').hidden=!(p&&p.on&&p.cid&&p.cid!==cid)}
+function update(){
+  if(!room){show('Join');return}
+  if(!me){renderPick();show('Pick');return}
+  if(state&&me.j>state.judges){me=null;renderPick();show('Pick');return}
+  meTxt();
+  if(!state||state.phase==='idle'||!state.round){show('Wait');$('#waitTxt').textContent=state&&state.player?'المتسابق الجاي: '+state.player.n+'. استنى المنظّم يبلّش الجولة.':'استنى المنظّم يبلّش الجولة. أول ما تبلّش، رح تطلع الأرقام هون.';return}
+  if(state.round!==seenRound){seenRound=state.round;sel=sent[state.round]||null;if(state.phase==='voting'&&navigator.vibrate)try{navigator.vibrate(90)}catch(e){}}
+  if(state.phase==='voting')renderVote();
+  else if(state.phase==='revealed')renderDone();
+}
+function renderPick(){
+  const n=state?state.judges:3;
+  $('#nums').innerHTML=Array.from({length:n},(_,i)=>{const p=pres[i+1];return `<button type="button" data-n="${i+1}" class="${pickN===i+1?'sel':''}">${i+1}<small>${p&&p.on?'مشغول'+(p.name?' · '+L.esc(p.name):''):'متاح'}</small></button>`}).join('');
+}
+function renderVote(){
+  show('Vote');clash();
+  $('#vCh').textContent=state.ch?state.ch.n:'';
+  $('#vName').textContent=state.player?state.player.n:'';
+  const pr=state.ch&&L.preset(state.ch.k);
+  $('#rub').hidden=!pr;$('#rubL').innerHTML=pr?pr.r.map(x=>`<li>${L.esc(x)}</li>`).join(''):'';
+  if(!$('#grid').children.length)$('#grid').innerHTML=Array.from({length:10},(_,i)=>`<button type="button" class="ball${i+1>8?' st':''}" style="--c:${L.BALL[i+1]}" data-v="${i+1}" aria-label="${i+1}"><b>${i+1}</b></button>`).join('');
+  $$('#grid .ball').forEach(b=>b.classList.toggle('sel',+b.dataset.v===sel));
+  const done=sent[state.round];
+  $('#bSend').disabled=!sel||done===sel;
+  $('#bSend').textContent=!sel?'اختار علامة':done===sel?'وصلت علامتك: '+sel:done?'غيّر العلامة لـ '+sel:'أرسل العلامة: '+sel;
+  const st=$('#vStat');
+  if(done){st.className='status ok';st.textContent='وصلت علامتك ('+done+'). بتقدر تغيّرها قبل الكشف.'}
+  else if(!st.classList.contains('err')){st.className='status';st.textContent=''}
+}
+function renderDone(){
+  show('Done');
+  const v=state.votes||[];
+  $('#dName').textContent=(state.player?state.player.n:'')+(state.ch?' · '+state.ch.n:'');
+  $('#rev').innerHTML=v.map((x,i)=>x==null?'':L.ball(x,i+1===me.j?'mine':'')).join('');
+  const s=v.filter(x=>x!=null);$('#dSum').textContent=s.reduce((a,b)=>a+b,0)+' من '+(state.judges*10);
+}
+function send(){
+  if(!sel||!state||state.phase!=='voting')return;
+  const st=$('#vStat');
+  if(!cli||!cli.connected){st.className='status err';st.textContent='مش متصل. استنى ثانية وجرّب كمان مرة.';return}
+  const round=state.round,v=sel;$('#bSend').disabled=true;$('#bSend').textContent='عم يبعت…';
+  cli.publish(T.vote(me.j),JSON.stringify({round,score:v,name:me.name||'',cid,ts:Date.now()}),{qos:1,retain:true},err=>{
+    if(err){st.className='status err';st.textContent='ما وصلت. جرّب كمان مرة.';renderVote();return}
+    sent[round]=v;const keys=Object.keys(sent);if(keys.length>60)delete sent[keys[0]];L.store.set(sentKey(),sent);
+    st.className='status ok';if(state&&state.round===round&&state.phase==='voting')renderVote();
+  });
+}
+function changeJudge(){if(me&&cli&&cli.connected)cli.publish(T.hello(me.j),JSON.stringify({on:0,name:me.name||''}),{qos:1,retain:true});me=null;L.store.set('mr-judge-'+room,null);pickN=null;renderPick();show('Pick');connect()}
+
+$('#bJoin').addEventListener('click',()=>{const r=$('#iRoom').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(r.length<4)return;room=r;try{const u=new URL(location.href);u.searchParams.set('r',room);u.searchParams.set('b',bi);history.replaceState(null,'',u)}catch(e){}load();connect();update()});
+$('#nums').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pickN=+b.dataset.n;renderPick();$('#bPick').disabled=false});
+$('#bPick').addEventListener('click',()=>{if(!pickN)return;me={j:pickN,name:$('#iName').value.trim().slice(0,20)};L.store.set('mr-judge-'+room,me);connect();update()});
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('.ball');if(!b)return;sel=+b.dataset.v;$('#vStat').className='status';renderVote()});
+$('#bSend').addEventListener('click',send);
+$('#bChange1').addEventListener('click',changeJudge);
+
+if(room){load();if(me)$('#iName').value=me.name||'';connect()}
+update();
+}
+</script>
+</body>
+</html>
